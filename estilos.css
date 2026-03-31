@@ -1,0 +1,478 @@
+/* Estilos Inspirados em Netflix */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-gradient: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  --bg-color: #0f0c29;
+  --header-bg: linear-gradient(180deg, rgba(0, 0, 0, 0.8), transparent);
+  --text-primary: #ffffff;
+  --text-secondary: #b3b3b3;
+  --text-shadow: rgba(0, 0, 0, 0.5);
+}
+
+html[data-theme="light"] {
+  --bg-gradient: linear-gradient(135deg, #f5f5f5, #e0e0e0, #f0f0f0);
+  --bg-color: #f5f5f5;
+  --header-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.9), transparent);
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --text-shadow: rgba(0, 0, 0, 0.2);
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Header */
+header {
+  position: relative;
+  text-align: center;
+  padding: 60px 20px 40px;
+  background: var(--header-bg);
+  transition: background 0.3s ease;
+}
+
+.theme-toggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(0, 0, 0, 0.3);
+  border: none;
+  padding: 10px 12px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.5rem;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+}
+
+html[data-theme="light"] .theme-toggle {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.theme-toggle:hover {
+  background: rgba(229, 9, 20, 0.5);
+  transform: scale(1.1);
+}
+
+.theme-icon {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+header h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+  text-shadow: 2px 2px 8px var(--text-shadow);
+  animation: fadeInDown 0.8s ease-out;
+  color: var(--text-primary);
+}
+
+header p {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  font-weight: 300;
+  animation: fadeInUp 0.8s ease-out 0.2s backwards;
+}
+
+/* Main Content */
+main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+/* Lista de Perfis */
+.profiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 40px;
+  max-width: 1000px;
+  width: 100%;
+  animation: fadeIn 1s ease-out 0.4s backwards;
+}
+
+/* Perfil Individual */
+.profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.profile:hover {
+  transform: scale(1.08);
+  filter: brightness(1.2);
+}
+
+.profile figure {
+  width: 100%;
+  margin: 0;
+  position: relative;
+}
+
+.profile img {
+  width: 180px;
+  height: 180px;
+  border-radius: 1;
+  object-fit: cover;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  border: 1px solid transparent;
+  transition: all 0.3s ease;
+  display: block;
+  margin: 0 auto;
+}
+
+html[data-theme="light"] .profile img {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.profile:hover img {
+  border-color: #ff0000;
+  box-shadow: 0 12px 32px rgba(229, 9, 20, 0.4), inset 0 0 20px rgba(229, 9, 20, 0.2);
+}
+
+.profile figcaption {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease;
+}
+
+.profile:hover figcaption {
+  color: #000000;
+  text-shadow: 0 0 10px rgba(229, 9, 20, 0.5);
+}
+
+/* Animações */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Responsivo - Desktop Acima de 900px (Horizontal) */
+@media (min-width: 900px) {
+  .profiles {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    max-width: none;
+  }
+}
+
+/* Responsivo - Ultra Large Desktop (1920px+) */
+@media (min-width: 1920px) {
+  header h1 {
+    font-size: 4.5rem;
+  }
+
+  header p {
+    font-size: 1.4rem;
+  }
+
+  .profiles {
+    gap: 60px;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+
+  .profile img {
+    width: 220px;
+    height: 220px;
+  }
+
+  .profile figcaption {
+    font-size: 1.3rem;
+    margin-top: 25px;
+  }
+}
+
+/* Responsivo - Large Desktop (1200px - 1919px) */
+@media (min-width: 1200px) and (max-width: 1919px) {
+  .profiles {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+}
+
+/* Responsivo - Desktop Médio (992px - 1199px) */
+@media (min-width: 992px) and (max-width: 1199px) {
+  header h1 {
+    font-size: 3rem;
+  }
+
+  .profiles {
+    gap: 35px;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+
+  .profile img {
+    width: 170px;
+    height: 170px;
+  }
+}
+
+/* Responsivo - Tablet Pequeno (768px - 991px) */
+@media (min-width: 768px) and (max-width: 991px) {
+  header {
+    padding: 50px 20px 35px;
+  }
+
+  header h1 {
+    font-size: 2.5rem;
+  }
+
+  header p {
+    font-size: 1rem;
+  }
+
+  main {
+    padding: 30px 15px;
+  }
+
+  .profiles {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 30px;
+    max-width: 900px;
+  }
+
+  .profile img {
+    width: 140px;
+    height: 140px;
+  }
+
+  .profile figcaption {
+    font-size: 1rem;
+    margin-top: 15px;
+  }
+}
+
+/* Responsivo - Tablet Pequeno (600px - 767px) */
+@media (min-width: 600px) and (max-width: 767px) {
+  header {
+    padding: 40px 15px 30px;
+  }
+
+  header h1 {
+    font-size: 2rem;
+  }
+
+  header p {
+    font-size: 0.95rem;
+  }
+
+  main {
+    padding: 25px 15px;
+  }
+
+  .profiles {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    max-width: 600px;
+  }
+
+  .profile img {
+    width: 120px;
+    height: 120px;
+  }
+
+  .profile figcaption {
+    font-size: 0.95rem;
+    margin-top: 12px;
+  }
+}
+
+/* Responsivo - Mobile Grande (480px - 599px) */
+@media (min-width: 480px) and (max-width: 599px) {
+  header {
+    padding: 35px 12px 25px;
+  }
+
+  header h1 {
+    font-size: 1.6rem;
+  }
+
+  header p {
+    font-size: 0.9rem;
+  }
+
+  main {
+    padding: 20px 10px;
+  }
+
+  .profiles {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 100%;
+  }
+
+  .profile img {
+    width: 100px;
+    height: 100px;
+  }
+
+  .profile figcaption {
+    font-size: 0.9rem;
+    margin-top: 10px;
+  }
+}
+
+/* Responsivo - Mobile Pequeno (max-width: 479px) */
+@media (max-width: 479px) {
+  header {
+    padding: 30px 10px 20px;
+  }
+
+  header h1 {
+    font-size: 1.4rem;
+    letter-spacing: 0px;
+  }
+
+  header p {
+    font-size: 0.85rem;
+  }
+
+  main {
+    padding: 15px 10px;
+  }
+
+  .profiles {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    max-width: 100%;
+  }
+
+  .profile img {
+    width: 80px;
+    height: 80px;
+  }
+
+  .profile figcaption {
+    font-size: 0.8rem;
+    margin-top: 8px;
+  }
+
+  .profile:hover {
+    transform: scale(1.05);
+  }
+}
+
+/* Orientação em Paisagem para Dispositivos Pequenos */
+@media (max-height: 500px) and (orientation: landscape) {
+  header {
+    padding: 20px 10px 15px;
+  }
+
+  header h1 {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+  }
+
+  header p {
+    font-size: 0.8rem;
+  }
+
+  main {
+    padding: 15px 10px;
+  }
+
+  .profiles {
+    gap: 15px;
+  }
+
+  .profile img {
+    width: 70px;
+    height: 70px;
+  }
+
+  .profile figcaption {
+    font-size: 0.75rem;
+    margin-top: 5px;
+  }
+}
+
+/* Suporte para Touch Devices */
+@media (hover: none) and (pointer: coarse) {
+  .profile {
+    padding: 15px;
+    border-radius: 8px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+  }
+
+  .profile:active {
+    transform: scale(0.95);
+    background-color: rgba(229, 9, 20, 0.1);
+  }
+
+  .theme-toggle {
+    padding: 8px 10px;
+    width: 40px;
+    height: 40px;
+    top: 15px;
+    right: 15px;
+  }
+}
+
+/* Acessibilidade - Reduzir Movimento */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .profile {
+    transition: none;
+  }
+
+  .profile:hover {
+    transform: none;
+  }
+}

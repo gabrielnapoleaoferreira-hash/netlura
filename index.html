@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix</title>
+    <link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+    <header>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Alternar tema" title="Alternar tema">
+            <span class="theme-icon">🌙</span>
+        </button>
+        <h1>Quem está assistindo?</h1>
+        <p>Escolha um perfil para continuar.</p>
+    </header>
+
+    <main>
+        <ul class="profiles" aria-label="Perfis disponíveis">
+            <li class="profile">
+                <a href="catalogo/catalogo.html" aria-label="Perfil do Felca Coreano">
+                    <figure>
+                        <img src="/assets/felca coreano.png" alt="Felca Coreano" width="180" height="180">
+                        <figcaption>Felca Coreano</figcaption>
+                    </figure>
+                </a> 
+            </li>
+            <li class="profile">
+                <a href="/home.html" aria-label="Perfil do Ney Estouro">
+                    <figure>
+                        <img src="/assets/ney estouro.jpg" alt="Ney Estouro" width="180" height="180">
+                        <figcaption>Ney Estouro</figcaption>
+                    </figure>
+                </a>
+            </li>
+            <li class="profile">
+                <a href="/home.html" aria-label="Perfil do Cyber Chorão">
+                    <figure>
+                        <img src="/assets/cyber chorao.jpg" alt="Cyber Chorão" width="180" height="180">
+                        <figcaption>Cyber Chorão</figcaption>
+                    </figure>
+                </a>
+            </li>
+        </ul>
+    </main>
+
+    <script src="/script.js"></script>
+</body>
+</html>
